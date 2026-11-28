@@ -1,0 +1,885 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dream Toy Shop</title>
+
+    <style>
+
+        /* =========================
+           BASIC CSS
+        ========================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #fff8f0;
+            color: #333;
+        }
+
+
+        /* =========================
+           HEADER
+        ========================= */
+
+        header {
+            background-color: #ff6b81;
+
+            padding: 20px 50px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: white;
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+
+        /* =========================
+           UL MENU
+        ========================= */
+
+        nav ul {
+            list-style: none;
+
+            display: flex;
+
+            gap: 30px;
+        }
+
+        nav ul li a {
+            color: white;
+
+            text-decoration: none;
+
+            font-size: 18px;
+
+            font-weight: bold;
+
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #ffe66d;
+        }
+
+
+        /* =========================
+           HOME SECTION
+        ========================= */
+
+        .home {
+            min-height: 450px;
+
+            background: linear-gradient(
+                135deg,
+                #74b9ff,
+                #a29bfe
+            );
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            gap: 80px;
+
+            padding: 50px;
+        }
+
+        .home-content {
+            max-width: 550px;
+        }
+
+        .home-content h1 {
+            font-size: 50px;
+
+            color: white;
+
+            margin-bottom: 20px;
+        }
+
+        .home-content p {
+            color: white;
+
+            font-size: 20px;
+
+            line-height: 1.6;
+
+            margin-bottom: 25px;
+        }
+
+
+        .home-image {
+            font-size: 150px;
+
+            background-color: #ffeaa7;
+
+            width: 250px;
+            height: 250px;
+
+            border-radius: 50%;
+
+            display: flex;
+
+            justify-content: center;
+            align-items: center;
+
+            /* Animation */
+            animation: toyMove 2s infinite alternate;
+        }
+
+
+        /* =========================
+           TOY ANIMATION
+        ========================= */
+
+        @keyframes toyMove {
+
+            0% {
+                transform: translateY(0) rotate(-5deg);
+            }
+
+            100% {
+                transform: translateY(-25px) rotate(5deg);
+            }
+
+        }
+
+
+        /* =========================
+           BUTTON
+        ========================= */
+
+        .btn {
+            background-color: #ff4757;
+
+            color: white;
+
+            border: none;
+
+            padding: 14px 30px;
+
+            border-radius: 25px;
+
+            font-size: 16px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #e84118;
+
+            transform: scale(1.08);
+        }
+
+
+        /* =========================
+           PRODUCTS
+        ========================= */
+
+        .products {
+            padding: 70px 30px;
+
+            text-align: center;
+        }
+
+        .products h2 {
+            color: #ff4757;
+
+            font-size: 38px;
+
+            margin-bottom: 40px;
+        }
+
+
+        .cards {
+            display: flex;
+
+            justify-content: center;
+
+            flex-wrap: wrap;
+
+            gap: 30px;
+        }
+
+
+        /* =========================
+           CARD
+        ========================= */
+
+        .card {
+            width: 240px;
+
+            background-color: white;
+
+            padding: 20px;
+
+            border-radius: 20px;
+
+            box-shadow:
+                0 5px 20px
+                rgba(0, 0, 0, 0.15);
+
+            /* Card Animation */
+            animation: cardAnimation 2s infinite alternate;
+
+            transition: 0.4s;
+        }
+
+
+        /* =========================
+           CARD ANIMATION
+        ========================= */
+
+        @keyframes cardAnimation {
+
+            0% {
+                transform: translateY(0);
+            }
+
+            100% {
+                transform: translateY(-8px);
+            }
+
+        }
+
+
+        /* =========================
+           CARD HOVER
+        ========================= */
+
+        .card:hover {
+
+            transform:
+                translateY(-20px)
+                rotate(2deg)
+                scale(1.05);
+
+            box-shadow:
+                0 15px 35px
+                rgba(0, 0, 0, 0.25);
+        }
+
+
+        .toy {
+            font-size: 80px;
+
+            background-color: #ffe66d;
+
+            padding: 20px;
+
+            border-radius: 15px;
+
+            margin-bottom: 20px;
+        }
+
+
+        .card h3 {
+            color: #6c5ce7;
+
+            font-size: 23px;
+
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: #777;
+
+            line-height: 1.5;
+
+            margin-bottom: 10px;
+        }
+
+        .price {
+            color: #ff4757;
+
+            font-size: 23px;
+
+            font-weight: bold;
+
+            margin-bottom: 15px;
+        }
+
+
+        /* =========================
+           OFFER
+        ========================= */
+
+        .offer {
+            background-color: #55efc4;
+
+            text-align: center;
+
+            padding: 60px 20px;
+        }
+
+        .offer h2 {
+            font-size: 35px;
+
+            margin-bottom: 15px;
+        }
+
+        .offer p {
+            font-size: 20px;
+
+            margin-bottom: 20px;
+        }
+
+
+        /* =========================
+           FORM
+        ========================= */
+
+        .order {
+            background-color: #f1f2f6;
+
+            padding: 70px 20px;
+        }
+
+        .order h2 {
+            text-align: center;
+
+            color: #6c5ce7;
+
+            font-size: 38px;
+
+            margin-bottom: 35px;
+        }
+
+
+        form {
+            max-width: 550px;
+
+            margin: auto;
+
+            background-color: white;
+
+            padding: 35px;
+
+            border-radius: 20px;
+
+            box-shadow:
+                0 5px 25px
+                rgba(0, 0, 0, 0.15);
+        }
+
+
+        form label {
+            display: block;
+
+            font-weight: bold;
+
+            margin-bottom: 8px;
+        }
+
+
+        form input,
+        form select,
+        form textarea {
+
+            width: 100%;
+
+            padding: 13px;
+
+            margin-bottom: 20px;
+
+            border: 2px solid #ddd;
+
+            border-radius: 8px;
+
+            font-size: 15px;
+
+            outline: none;
+        }
+
+
+        form input:focus,
+        form select:focus,
+        form textarea:focus {
+
+            border-color: #6c5ce7;
+        }
+
+
+        form textarea {
+            height: 100px;
+
+            resize: none;
+        }
+
+
+        form button {
+            width: 100%;
+        }
+
+
+        /* =========================
+           CONTACT
+        ========================= */
+
+        .contact {
+            background-color: #ffeaa7;
+
+            text-align: center;
+
+            padding: 60px 20px;
+        }
+
+        .contact h2 {
+            color: #6c5ce7;
+
+            font-size: 35px;
+
+            margin-bottom: 20px;
+        }
+
+        .contact p {
+            font-size: 18px;
+
+            margin: 10px;
+        }
+
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+            background-color: #2d3436;
+
+            color: white;
+
+            text-align: center;
+
+            padding: 20px;
+        }
+
+
+        /* =========================
+           MOBILE RESPONSIVE
+        ========================= */
+
+        @media (max-width: 700px) {
+
+            header {
+                flex-direction: column;
+
+                gap: 20px;
+
+                padding: 20px;
+            }
+
+
+            nav ul {
+                flex-direction: column;
+
+                text-align: center;
+
+                gap: 12px;
+            }
+
+
+            .home {
+                flex-direction: column;
+
+                text-align: center;
+
+                gap: 30px;
+            }
+
+
+            .home-content h1 {
+                font-size: 35px;
+            }
+
+
+            .home-image {
+                width: 180px;
+                height: 180px;
+
+                font-size: 110px;
+            }
+
+
+            .card {
+                width: 90%;
+            }
+
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+
+    <!-- ================= HEADER ================= -->
+
+    <header>
+
+        <div class="logo">
+            🧸 Dream Toys
+        </div>
+
+        <!-- UL / LI MENU -->
+
+        <nav>
+
+            <ul>
+
+                <li>
+                    <a href="#home">Home</a>
+                </li>
+
+                <li>
+                    <a href="#products">Toys</a>
+                </li>
+
+                <li>
+                    <a href="#offer">Offers</a>
+                </li>
+
+                <li>
+                    <a href="#order">Order</a>
+                </li>
+
+                <li>
+                    <a href="#contact">Contact</a>
+                </li>
+
+            </ul>
+
+        </nav>
+
+    </header>
+
+
+
+    <!-- ================= HOME ================= -->
+
+    <section class="home" id="home">
+
+        <div class="home-content">
+
+            <h1>
+                Welcome to Dream Toys 🎈
+            </h1>
+
+            <p>
+                Find colorful, fun and amazing toys
+                for your lovely children.
+            </p>
+
+            <button class="btn">
+                Shop Now
+            </button>
+
+        </div>
+
+
+        <div class="home-image">
+            🧸
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= PRODUCTS ================= -->
+
+    <section class="products" id="products">
+
+        <h2>
+            Our Popular Toys
+        </h2>
+
+
+        <div class="cards">
+
+
+            <!-- CARD 1 -->
+
+            <div class="card">
+
+                <div class="toy">
+                    🧸
+                </div>
+
+                <h3>
+                    Teddy Bear
+                </h3>
+
+                <p>
+                    Soft and cute teddy bear
+                    for children.
+                </p>
+
+                <div class="price">
+                    $15
+                </div>
+
+                <button class="btn">
+                    Buy Now
+                </button>
+
+            </div>
+
+
+            <!-- CARD 2 -->
+
+            <div class="card">
+
+                <div class="toy">
+                    🚗
+                </div>
+
+                <h3>
+                    Toy Car
+                </h3>
+
+                <p>
+                    Colorful racing car
+                    for kids.
+                </p>
+
+                <div class="price">
+                    $20
+                </div>
+
+                <button class="btn">
+                    Buy Now
+                </button>
+
+            </div>
+
+
+            <!-- CARD 3 -->
+
+            <div class="card">
+
+                <div class="toy">
+                    🤖
+                </div>
+
+                <h3>
+                    Robot
+                </h3>
+
+                <p>
+                    Smart and funny robot
+                    toy for kids.
+                </p>
+
+                <div class="price">
+                    $25
+                </div>
+
+                <button class="btn">
+                    Buy Now
+                </button>
+
+            </div>
+
+
+            <!-- CARD 4 -->
+
+            <div class="card">
+
+                <div class="toy">
+                    🦖
+                </div>
+
+                <h3>
+                    Dinosaur
+                </h3>
+
+                <p>
+                    Amazing dinosaur toy
+                    for little explorers.
+                </p>
+
+                <div class="price">
+                    $18
+                </div>
+
+                <button class="btn">
+                    Buy Now
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= OFFER ================= -->
+
+    <section class="offer" id="offer">
+
+        <h2>
+            🎉 Special Offer 🎉
+        </h2>
+
+        <p>
+            Buy 2 toys and get 20% discount!
+        </p>
+
+        <button class="btn">
+            Get Offer
+        </button>
+
+    </section>
+
+
+
+    <!-- ================= ORDER FORM ================= -->
+
+    <section class="order" id="order">
+
+        <h2>
+            Toy Order Form 🛒
+        </h2>
+
+
+        <form>
+
+
+            <label>
+                Full Name
+            </label>
+
+            <input
+                type="text"
+                placeholder="SUBHAN KHAN"
+                required
+            >
+
+
+            <label>
+                Email
+            </label>
+
+            <input
+                type="email"
+                placeholder="SUBHAN@GMAIL.COM"
+                required
+            >
+
+
+            <label>
+                Select Toy
+            </label>
+
+            <select>
+
+                <option>
+                    Teddy Bear
+                </option>
+
+                <option>
+                    Toy Car
+                </option>
+
+                <option>
+                    Robot
+                </option>
+
+                <option>
+                    Dinosaur
+                </option>
+
+            </select>
+
+
+            <label>
+                Quantity
+            </label>
+
+            <input
+                type="number"
+                min="1"
+                placeholder="1000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+            >
+
+
+            <label>
+                Address
+            </label>
+
+            <textarea
+                placeholder="UNIT NUMBER 10 # LATIFABAD HYDERBAD">
+            </textarea>
+
+
+            <button
+                type="submit"
+                class="btn">
+                Place Order
+            </button>
+
+        </form>
+
+    </section>
+
+
+
+    <!-- ================= CONTACT ================= -->
+
+    <section class="contact" id="contact">
+
+        <h2>
+            Contact Us
+        </h2>
+
+        <p>
+            📞 Phone: 0300-2245664
+        </p>
+
+        <p>
+            📧 Email: subhan@gmail.com
+        </p>
+
+        <p>
+            📍 Address: Autobhan
+        </p>
+
+    </section>
+
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <p>
+            © 2026 Dream Toys | SUBHAN KHAN
+        </p>
+
+    </footer>
+
+
+</body>
+</html>
+```

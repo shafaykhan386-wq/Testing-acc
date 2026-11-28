@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toy Shop Order Form</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #fce4ec;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .form-container {
+            width: 420px;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        h1 {
+            text-align: center;
+            color: black
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #777;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            color: #333;
+            font-weight: bold;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 18px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            outline: none;
+            font-size: 15px;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: black
+        }
+
+        textarea {
+            height: 90px;
+            resize: none;
+        }
+
+        .order-btn {
+            width: 100%;
+            padding: 13px;
+            background: black
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .order-btn:hover {
+            background: black
+        }
+
+        .emoji {
+            text-align: center;
+            font-size: 35px;
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="form-container">
+
+        <div class="emoji">🧸 🧸 🧸</div>
+
+        <h1>Toy Shop</h1>
+        <p class="subtitle">Place Your Toy Order</p>
+
+        <form>
+
+            <label for="name">Customer Name</label>
+            <input type="text" id="name" placeholder="subhan khan" required>
+
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="subhan@gmail.com" required>
+
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" placeholder="0333273755" required>
+
+            <label for="toy">Select Toy</label>
+            <select id="toy" required>
+                <option value="">-- Select a Toy --</option>
+                <option value="teddy">🧸 Teddy Bear</option>
+                <option value="car">🚗 Toy Car</option>
+                <option value="doll">🪆 Doll</option>
+                <option value="robot">🤖 Robot</option>
+                <option value="ball">⚽ Toy Ball</option>
+            </select>
+
+            <label for="quantity">Quantity</label>
+            <input type="number" id="quantity" min="1" value="1" required>
+
+            <label for="address">Delivery Address</label>
+            <textarea id="address" placeholder="unit number # 10 latifabad hyderabad" required></textarea>
+
+            <button type="submit" class="order-btn">
+                🛒 Place Order
+            </button>
+
+        </form>
+    </div>
+
+</body>
+</html>
